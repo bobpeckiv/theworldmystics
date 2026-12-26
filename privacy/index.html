@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · The World Mystics</title>
+<meta name="description" content="What theworldmystics.org keeps track of, how the Meta Pixel is used, and how to opt out.">
+<meta property="og:title" content="Privacy · The World Mystics">
+<meta property="og:description" content="What theworldmystics.org keeps track of, how the Meta Pixel is used, and how to opt out.">
+<meta name="theme-color" content="#0B0E14">
+
+<link rel="stylesheet" href="../style.css">
+<!-- Meta Pixel: loads only after the visitor says yes -->
+<script>
+(function(w,d){
+  var KEY='pixel-choice',YEAR=31536e6,loaded=false,gpc=!!navigator.globalPrivacyControl;
+  function read(){try{var v=(localStorage.getItem(KEY)||'').split(':');return v[1]&&Date.now()-v[1]<YEAR?v[0]:''}catch(e){return ''}}
+  function save(v){try{localStorage.setItem(KEY,v+':'+Date.now())}catch(e){}}
+  function load(){
+    if(loaded)return;loaded=true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(w,
+    d,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','326172492859892');
+    fbq('track','PageView');
+    d.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+      var h=a.hostname||'',x=null;
+      if(/etsy\.com$/.test(h))x='Etsy';
+      else if(/(amazon\.com|amzn\.to|link\.amazon|audible\.com)$/.test(h))x='Amazon';
+      else if(/bookshop\.org$/.test(h))x='Bookshop';
+      else if(/stan\.store$/.test(h))x='Stan';
+      else if(/substack\.com$/.test(h))x='Substack';
+      if(x)fbq('trackCustom','OutboundClick',{destination:x,link_text:((a.querySelector('h3,b')||a).innerText||'').replace(/\s+/g,' ').trim().slice(0,80),page:location.pathname});
+    },true);
+  }
+  function forget(){
+    var p=location.hostname.split('.').slice(-2).join('.');
+    ['_fbp','_fbc'].forEach(function(n){['','; domain=.'+p].forEach(function(s){d.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+s})});
+  }
+  function ask(focus){
+    var b=d.getElementById('pixel-ask');
+    if(!b){
+      b=d.createElement('section');b.id='pixel-ask';b.setAttribute('aria-label','Tracking choice');
+      b.innerHTML='<p>Can I use the Meta Pixel here? It tells Facebook and Instagram which pages you visit, which helps me see what people care about and show them my work. This site is about religion, so that could suggest something about your beliefs. The site works the same either way. <a href="/privacy/">Privacy</a></p><div><button type="button" data-v="no">No thanks</button><button type="button" data-v="yes">Yes, that\'s fine</button></div>';
+      b.addEventListener('click',function(e){
+        var v=e.target.getAttribute&&e.target.getAttribute('data-v');if(!v)return;
+        save(v);b.parentNode.removeChild(b);
+        if(v==='yes')load();else{forget();if(loaded)location.reload();}
+      });
+      d.body.appendChild(b);
+    }
+    if(focus)b.querySelector('button').focus();
+  }
+  var choice=read();
+  if(choice==='yes')load();
+  d.addEventListener('DOMContentLoaded',function(){
+    if(!choice&&!gpc)ask();
+    var c=d.getElementById('pixel-change');if(c)c.addEventListener('click',function(){ask(true)});
+  });
+})(window,document);
+</script>
+<style>
+#pixel-ask{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;padding:18px 20px;background:#FFFFFF;color:#1B1F2A;border:1px solid #D5D8E0;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.28);font-size:15px;line-height:1.5}
+#pixel-ask p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#1B1F2A}
+#pixel-ask a{color:#2B3A67}
+#pixel-ask div{display:flex;gap:10px;flex-wrap:wrap}
+#pixel-ask button,#pixel-change{font:600 15px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:12px 18px;min-height:44px;border-radius:6px;border:1px solid #2B3A67;background:transparent;color:#2B3A67;cursor:pointer}
+#pixel-ask button{flex:1 1 120px;padding:12px 8px}
+#pixel-change{color:inherit;border-color:currentColor}
+#pixel-ask button:focus-visible,#pixel-change:focus-visible{outline:3px solid #2B3A67;outline-offset:2px}
+</style>
+<!-- End Meta Pixel -->
+</head>
+<body>
+<header class="sky">
+  
+  <div class="wrap">
+    <nav class="top"><a class="brand" href="../">The World Mystics</a><div class="links"><a href="../mystics/">Mystics</a><a href="../traditions/">Traditions</a><a href="../terms/">Terms</a><a href="../about/">About</a></div></nav>
+    <div class="hero"><div class="hero-grid"><div><p class="eyebrow">Privacy</p><h1>Privacy</h1><p class="lede">What this site keeps track of.</p><div class="rule"></div></div></div></div>
+  </div>
+</header>
+<main><div class="wrap"><article class="read">
+<p>Last updated December 26, 2026</p>
+<h2>The short version</h2>
+<p>The World Mystics doesn't sell anything directly, ask you to log in, or keep a database of visitors. If you say yes, it also uses the Meta Pixel, a small piece of code from Meta, the company behind Facebook and Instagram. It shows which pages people visit, and it lets me, Bob Peck, show my work to people who've already been here. If you say no, or don't answer, the pixel never loads.</p>
+<h2>What the Meta Pixel collects</h2>
+<p>If you've said yes, then each time you load a page the pixel can send Meta the page address, the time of the visit, basic browser and device details, and which outbound links you click, like a link to Amazon, Bookshop.org or Etsy. Meta may connect this to your Facebook or Instagram account if you have one. This is a site about religion and spirituality, so the pages you read here could suggest something about your beliefs. If you'd rather not share that with Meta, say no and nothing is sent. Meta also uses cookies to recognize your browser.</p><p>I see this information as counts and audiences, not as a list of names.</p>
+<h2>How I use it</h2>
+<p>To understand which pages and books people care about, to measure whether my ads work, and to show ads on Facebook and Instagram to people who have visited. Meta's own use of the data is covered by the <a href="https://www.facebook.com/privacy/policy/">Meta Privacy Policy</a>.</p>
+<h2>Your choices</h2>
+<p><button type="button" id="pixel-change">Change my choice</button></p><p>Your answer is saved in your browser for a year, and you can change it here any time. If you switch to no, the pixel stops and its cookies on this site are deleted. If your browser sends a Global Privacy Control signal, I treat that as a no and don't ask.</p><p>You can also control how Meta uses this kind of data in your <a href="https://www.facebook.com/adpreferences/ad_settings">Facebook ad settings</a>, opt out of interest-based ads through the <a href="https://optout.aboutads.info/">Digital Advertising Alliance</a> or, in Europe, <a href="https://www.youronlinechoices.eu/">Your Online Choices</a>, or block third-party cookies and trackers in your browser. The site works fine either way.</p>
+<h2>Other sites</h2>
+<p>Purchases happen on Amazon, Bookshop.org and Etsy. Book covers load from Open Library, and some product photos load from Etsy. Each of those services has its own privacy policy, and what you do there is between you and them.</p>
+<h2>Questions</h2>
+<p>Email me at <a href="mailto:bob@mindheartlens.com">bob@mindheartlens.com</a>.</p>
+</article></div></main>
+<footer><div class="wrap">
+  <p><span class="mark"></span>A free encyclopedia of the world's mystics. Curated by <a href="https://bobpeck.io">Bob Peck</a>.</p>
+  <p><a href="../apparel/">Mystic verse apparel</a></p>
+  <p>Lives are told plainly, from outside each tradition. Quotes are checked against their sources; public domain translations carry their translator and year.</p>
+  <p><a href="../privacy/">Privacy</a></p>
+</div></footer>
+
+</body>
+</html>

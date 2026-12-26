@@ -10,6 +10,69 @@
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://theworldmystics.org/mystics/guru-gobind-singh/">
 <link rel="stylesheet" href="../../style.css">
+<!-- Meta Pixel: loads only after the visitor says yes -->
+<script>
+(function(w,d){
+  var KEY='pixel-choice',YEAR=31536e6,loaded=false,gpc=!!navigator.globalPrivacyControl;
+  function read(){try{var v=(localStorage.getItem(KEY)||'').split(':');return v[1]&&Date.now()-v[1]<YEAR?v[0]:''}catch(e){return ''}}
+  function save(v){try{localStorage.setItem(KEY,v+':'+Date.now())}catch(e){}}
+  function load(){
+    if(loaded)return;loaded=true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(w,
+    d,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','326172492859892');
+    fbq('track','PageView');
+    d.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+      var h=a.hostname||'',x=null;
+      if(/etsy\.com$/.test(h))x='Etsy';
+      else if(/(amazon\.com|amzn\.to|link\.amazon|audible\.com)$/.test(h))x='Amazon';
+      else if(/bookshop\.org$/.test(h))x='Bookshop';
+      else if(/stan\.store$/.test(h))x='Stan';
+      else if(/substack\.com$/.test(h))x='Substack';
+      if(x)fbq('trackCustom','OutboundClick',{destination:x,link_text:((a.querySelector('h3,b')||a).innerText||'').replace(/\s+/g,' ').trim().slice(0,80),page:location.pathname});
+    },true);
+  }
+  function forget(){
+    var p=location.hostname.split('.').slice(-2).join('.');
+    ['_fbp','_fbc'].forEach(function(n){['','; domain=.'+p].forEach(function(s){d.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+s})});
+  }
+  function ask(focus){
+    var b=d.getElementById('pixel-ask');
+    if(!b){
+      b=d.createElement('section');b.id='pixel-ask';b.setAttribute('aria-label','Tracking choice');
+      b.innerHTML='<p>Can I use the Meta Pixel here? It tells Facebook and Instagram which pages you visit, which helps me see what people care about and show them my work. This site is about religion, so that could suggest something about your beliefs. The site works the same either way. <a href="/privacy/">Privacy</a></p><div><button type="button" data-v="no">No thanks</button><button type="button" data-v="yes">Yes, that\'s fine</button></div>';
+      b.addEventListener('click',function(e){
+        var v=e.target.getAttribute&&e.target.getAttribute('data-v');if(!v)return;
+        save(v);b.parentNode.removeChild(b);
+        if(v==='yes')load();else{forget();if(loaded)location.reload();}
+      });
+      d.body.appendChild(b);
+    }
+    if(focus)b.querySelector('button').focus();
+  }
+  var choice=read();
+  if(choice==='yes')load();
+  d.addEventListener('DOMContentLoaded',function(){
+    if(!choice&&!gpc)ask();
+    var c=d.getElementById('pixel-change');if(c)c.addEventListener('click',function(){ask(true)});
+  });
+})(window,document);
+</script>
+<style>
+#pixel-ask{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;padding:18px 20px;background:#FFFFFF;color:#1B1F2A;border:1px solid #D5D8E0;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.28);font-size:15px;line-height:1.5}
+#pixel-ask p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#1B1F2A}
+#pixel-ask a{color:#2B3A67}
+#pixel-ask div{display:flex;gap:10px;flex-wrap:wrap}
+#pixel-ask button,#pixel-change{font:600 15px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:12px 18px;min-height:44px;border-radius:6px;border:1px solid #2B3A67;background:transparent;color:#2B3A67;cursor:pointer}
+#pixel-ask button{flex:1 1 120px;padding:12px 8px}
+#pixel-change{color:inherit;border-color:currentColor}
+#pixel-ask button:focus-visible,#pixel-change:focus-visible{outline:3px solid #2B3A67;outline-offset:2px}
+</style>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <header class="sky">
@@ -48,6 +111,7 @@
   <p><span class="mark"></span>A free encyclopedia of the world's mystics. Curated by <a href="https://bobpeck.io">Bob Peck</a>.</p>
   <p><a href="../../apparel/">Mystic verse apparel</a></p>
   <p>Lives are told plainly, from outside each tradition. Quotes are checked against their sources; public domain translations carry their translator and year.</p>
+  <p><a href="../../privacy/">Privacy</a></p>
 </div></footer>
 
 </body>
