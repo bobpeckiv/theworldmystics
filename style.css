@@ -123,3 +123,5 @@ a.wl:hover{text-decoration-color:var(--cyan)}
 .book .buy:hover{border-color:var(--ink)}
 .disclose{color:var(--muted);font-size:13px;margin-top:14px}
 @media (max-width:720px){.shelf{grid-template-columns:repeat(2,1fr);gap:12px}}
+
+.more{margin:22px 0 0}
