@@ -173,6 +173,16 @@ footer .mark{display:inline-block;width:14px;height:14px;border-radius:50%;backg
 .booklist li{display:grid;grid-template-columns:minmax(0,44rem) auto;justify-content:space-between;gap:4px 32px;margin:0;padding:15px 0;border-bottom:1px solid var(--hair)}
 .booklist cite{color:var(--ink);font-size:20px;line-height:1.3} .booklist .who{color:var(--muted);font:15px/1.4 var(--sans)} .booklist p{margin:3px 0 0;font-size:18px;line-height:1.45}
 .booklist .buys{display:flex;gap:16px;font:15px/1.4 var(--sans);padding-top:5px}
+.hero.journal .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:center}
+.jc{display:block} .jc img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+.status{font:600 15px/1.4 var(--sans);color:var(--ink);margin:18px 0 0}
+.journal-spot{display:grid;grid-template-columns:190px minmax(0,1fr);gap:40px;align-items:center;margin:52px 0;padding:32px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+main .journal-spot:first-child{margin-top:0;padding-top:0;border-top:0}
+.journal-spot h2{margin:0;padding:0;border:0} .journal-spot h2 a{color:inherit;text-decoration:none} .journal-spot h2 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.journal-spot p{max-width:38em;margin:10px 0 0} .journal-spot .sub{color:var(--muted);font:15px/1.45 var(--sans);margin-top:4px} .journal-spot .btn{margin-top:8px}
+.days{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}
+.days li{display:grid;grid-template-columns:34px 1fr;margin:0;padding:12px 0;border-bottom:1px solid var(--hair)} .days .n{font:15px/1.9 var(--sans);color:var(--muted)}
+.days b{display:block;font-weight:400;color:var(--ink);font-size:20px;line-height:1.3} .days .sub{display:block;color:var(--muted);font:14px/1.45 var(--sans);margin-top:2px}
 .see{font:16px/1.6 var(--sans);margin:18px 0 0}
 .disclose{color:var(--muted);font:13.5px/1.5 var(--sans);margin-top:14px}
 @media (max-width:720px){.shelf{grid-template-columns:repeat(2,1fr);gap:12px}}
@@ -188,6 +198,8 @@ footer .mark{display:inline-block;width:14px;height:14px;border-radius:50%;backg
   body{font-size:18px} .wrap{padding:0 16px}
   nav.top{flex-wrap:wrap;padding:14px 0} .search{width:100%;order:3} nav.top .links{width:100%;order:2;gap:0 18px} .hits{left:0;right:auto;width:100%}
   .hero{padding:32px 0 38px} .hero.entry{padding:18px 0 26px} .lede{font-size:19px} h2{font-size:26px;margin-top:38px}
+  .hero.journal .hero-grid{grid-template-columns:1fr;gap:28px} .hero.journal .jc{width:210px}
+  .hero.journal .jc{margin-top:0} .journal-spot{grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:start;padding:24px 0;margin:38px 0} .days{display:block}
   .orb{width:400px;height:400px;top:-150px;right:-170px}
   .entry-grid{display:flex;flex-direction:column;align-items:stretch} .infobox{margin-bottom:28px;order:0} .toc{order:1} .prose{order:2}
   .infobox figure:not(.medal) img{aspect-ratio:1;object-fit:cover;object-position:50% 15%} .infobox .medal{padding:22px 30% 4px}
