@@ -75,8 +75,41 @@
     }, 280);
   }
 
+  /* Home page: the boxes that change every day, and the circle that introduces someone new. */
+  function today() { var n = new Date(); return Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5); }
+  function daily(box) {
+    var items = box.children, n = +box.getAttribute('data-daily'), from = today() * n;
+    [].forEach.call(items, function (x) { x.hidden = true; });
+    for (var i = 0; i < n; i++) items[(from + i) % items.length].hidden = false;
+  }
+  function near(box) {
+    var n = new Date(), now = Date.UTC(2000, n.getMonth(), n.getDate()), items = [].slice.call(box.children);
+    items.forEach(function (x) {
+      var md = x.getAttribute('data-md').split('-'), d = Math.round((Date.UTC(2000, md[0] - 1, md[1]) - now) / 864e5);
+      x.gap = d < -183 ? d + 366 : d > 183 ? d - 366 : d; x.hidden = true;
+    });
+    items.sort(function (a, b) { return Math.abs(a.gap) - Math.abs(b.gap) || b.gap - a.gap; }).slice(0, +box.getAttribute('data-near')).sort(function (a, b) { return a.gap - b.gap; })
+      .reverse().forEach(function (x) { x.hidden = false; if (!x.gap) x.querySelector('b').textContent = 'Today'; box.insertBefore(x, box.firstChild); });
+  }
+  function meet(box) {
+    var b = box.querySelector('button'), img = box.querySelector('img'), a = box.querySelector('p a'), sub = box.querySelector('p span'), bag = [];
+    b.addEventListener('click', function () {
+      load().then(function (d) {
+        if (!bag.length) bag = d.filter(function (p) { return p.k === 'mystics' && p.i && p.t !== a.textContent; }).sort(function () { return Math.random() - .5; });
+        var p = bag.pop(); if (!p) return;
+        var next = new Image(); next.onload = function () {
+          img.src = next.src; a.href = root() + p.p; a.firstChild.textContent = p.t; sub.textContent = p.e;
+          b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+        }; next.src = root() + p.i;
+      });
+    });
+  }
+
   function init() {
     hide();
+    [].forEach.call(document.querySelectorAll('[data-daily]'), daily);
+    [].forEach.call(document.querySelectorAll('[data-near]'), near);
+    [].forEach.call(document.querySelectorAll('[data-meet]'), meet);
     [].forEach.call(document.querySelectorAll('form.search'), wireSearch);
     [].forEach.call(document.querySelectorAll('[data-random]'), function (a) {
       a.addEventListener('click', function (e) {
