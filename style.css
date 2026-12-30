@@ -144,6 +144,7 @@ main>.wrap>.quote-band{margin:64px 0;max-width:46rem}
 .texts{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px}
 .texts li{margin:0} .texts .pic{aspect-ratio:4/3} .texts .pic img{object-position:50% 30%}
 .texts p{margin:8px 0 0;font-size:17px;line-height:1.45}
+.scriptures h3{margin:34px 0 0} .scriptures .note{margin:4px 0 0} .scriptures .texts{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
 .infobox .doc img{max-height:420px;object-fit:cover;object-position:50% 0}
 
 /* link preview */
@@ -213,6 +214,7 @@ main .journal-spot:first-child{margin-top:0;padding-top:0;border-top:0}
   .infobox dl div{display:grid;grid-template-columns:6.4em 1fr;gap:10px}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px} .tile b{font-size:18px}
   .texts{grid-template-columns:1fr;gap:30px} .texts .pic{aspect-ratio:16/9}
+  .scriptures .texts{grid-template-columns:1fr;gap:22px} .scriptures .texts li{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px} .scriptures .tile{display:contents} .scriptures .pic{grid-row:1/4;aspect-ratio:1;align-self:start} .scriptures .tile b{margin-top:0} .scriptures .texts p{grid-column:2;margin-top:6px}
   .books .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px} .booklist li{grid-template-columns:1fr} .booklist .buys a{padding:6px 0}
   .index div{grid-template-columns:1fr} .navbox div{grid-template-columns:1fr} .navbox a{display:inline-block;padding:4px 0}
   .draft{left:auto;right:10px;bottom:10px}
