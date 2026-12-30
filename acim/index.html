@@ -6,9 +6,9 @@
 <title>Daily lessons from A Course in Miracles · The World Mystics</title>
 <meta property="og:image" content="https://theworldmystics.org/share/default.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="The 365 Workbook lessons of A Course in Miracles by email, three times a day, starting on the day you choose. Free.">
+<meta name="description" content="The 365 Workbook lessons of A Course in Miracles by email, up to three times a day, starting on the day you choose. Free.">
 <meta property="og:title" content="Daily lessons from A Course in Miracles · The World Mystics">
-<meta property="og:description" content="The 365 Workbook lessons of A Course in Miracles by email, three times a day, starting on the day you choose. Free.">
+<meta property="og:description" content="The 365 Workbook lessons of A Course in Miracles by email, up to three times a day, starting on the day you choose. Free.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://theworldmystics.org/acim/">
 <link rel="stylesheet" href="../style.css">
@@ -16,6 +16,10 @@
 .signup{background:var(--night-2);border:1px solid var(--hair);border-radius:14px;padding:26px 24px;max-width:520px}
 .signup label{display:block;font-size:14px;font-weight:700;color:var(--ink);margin:0 0 6px}
 .signup input[type=email],.signup input[type=date],.signup select{display:block;width:100%;min-width:0;-webkit-appearance:none;appearance:none;font:inherit;color:var(--ink);background:var(--night);border:1px solid #5A6378;border-radius:10px;padding:11px 14px;margin:0 0 18px;min-height:50px;color-scheme:dark}
+.signup fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+.signup legend{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 4px;padding:0}
+.signup .time{display:flex;align-items:center;gap:12px;min-height:44px;margin:0;font-size:inherit;font-weight:400;cursor:pointer}
+.signup .time input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--ink)}
 .signup button{width:100%;font:700 16px var(--sans);background:var(--ink);color:var(--night);border:1px solid var(--ink);border-radius:999px;padding:13px 20px;min-height:50px;cursor:pointer}
 .signup button:hover{background:#fff}
 .signup button[disabled]{opacity:.6;cursor:default}
@@ -98,7 +102,7 @@
 <header class="sky">
   <div class="wrap">
     <nav class="top"><a class="brand" href="../">The World Mystics</a><div class="links"><a href="../mystics/">Mystics</a><a href="../traditions/">Traditions</a><a href="../terms/">Terms</a><a href="../books/">Books</a><a href="../teach/">Teach</a><a href="../acim/" aria-current="page">ACIM lessons</a><a href="../about/">About</a><a href="../mystics/" data-random>Random</a></div><form class="search" role="search"><input type="search" placeholder="Search" aria-label="Search the encyclopedia" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="top-hits"><ul class="hits" id="top-hits" role="listbox" hidden></ul></form></nav>
-    <div class="hero"><div class="hero-grid"><div><p class="eyebrow">A Course in Miracles · Workbook for Students</p><h1>One lesson a day, for a year.</h1><p class="lede">The 365 Workbook lessons, sent by email three times a day. Free, starting on the day you choose.</p><div class="rule"></div></div></div></div>
+    <div class="hero"><div class="hero-grid"><div><p class="eyebrow">A Course in Miracles · Workbook for Students</p><h1>One lesson a day, for a year.</h1><p class="lede">The 365 Workbook lessons, sent by email up to three times a day. Free, starting on the day you choose.</p><div class="rule"></div></div></div></div>
   </div>
 </header>
 <main><div class="wrap"><article class="read">
@@ -109,10 +113,16 @@
 <input id="start" name="start_date" type="date" required>
 <label for="lesson">Start with</label>
 <select id="lesson" name="start_lesson"><option value="1">Lesson 1</option></select>
+<fieldset>
+<legend>Email me at</legend>
+<label class="time"><input type="checkbox" name="times" value="morning" checked>Morning, around 6am</label>
+<label class="time"><input type="checkbox" name="times" value="midday" checked>Midday, around 1pm</label>
+<label class="time"><input type="checkbox" name="times" value="evening" checked>Evening, around 8pm</label>
+</fieldset>
 <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <button type="submit" id="go">Send me the lessons</button>
 <p class="status" id="status" role="status" aria-live="polite"></p>
-<p class="hint" id="tzhint">Emails arrive around 6am, 1pm and 8pm in your own time zone. Unsubscribe from any email.</p>
+<p class="hint" id="tzhint">Times are in your own time zone. To change your times later, sign up again with the day and lesson you want to go on from. Unsubscribe from any email.</p>
 </form>
 <h2>What a day looks like</h2>
 <div class="glance"><ul>
@@ -120,7 +130,7 @@
 <li><strong>Midday</strong> The lesson again, with a brief note to return to it.</li>
 <li><strong>Evening</strong> The lesson once more, to close the day.</li>
 </ul></div>
-<p class="after">Lessons 1 to 10 also come with a short commentary and a question for the day. Every email links to teacher Carol Howe&rsquo;s video on that day&rsquo;s lesson.</p>
+<p class="after">Only the morning email carries a passage from the Text and, for lessons 1 to 10, a short commentary and a question for the day. Every email links to teacher Carol Howe&rsquo;s video on that day&rsquo;s lesson.</p>
 <h2>How it connects</h2>
 <p><a href="../terms/a-course-in-miracles/">A Course in Miracles and the mystics</a> sets the Course beside Vedanta, Buddhism, Sufism and the Christian contemplatives, and says where they differ.</p>
 <p class="note">Lesson text is from <em>A Course in Miracles</em>, Original Edition, published by the Course in Miracles Society. This is an independent project and is not affiliated with any publisher of the Course.</p>
@@ -147,9 +157,11 @@
     var email=f.email.value.trim();
     if(!email||!f.email.checkValidity()){say('Please enter a valid email address.','err');f.email.focus();return}
     if(!s.value){say('Please choose a start date.','err');s.focus();return}
+    var times=[].filter.call(f.querySelectorAll('[name=times]'),function(c){return c.checked}).map(function(c){return c.value});
+    if(!times.length){say('Please keep at least one email time.','err');f.querySelector('[name=times]').focus();return}
     if(!live){say('Preview only. Nothing was sent.','ok');return}
     b.disabled=true;say('Sending\u2026');
-    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,start_date:s.value,start_lesson:Number(l.value),tz:tz,website:f.website.value})})
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,start_date:s.value,start_lesson:Number(l.value),times:times,tz:tz,website:f.website.value})})
     .then(function(r){return r.json().catch(function(){return{ok:false}})})
     .then(function(j){
       if(j.ok){say('Almost there. Check your inbox for a confirmation email and click the link in it.','ok');f.email.value=''}
