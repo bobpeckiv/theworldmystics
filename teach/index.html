@@ -30,13 +30,17 @@
   video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#0B0E14} audio{width:100%;margin-top:6px}
   .run{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 40px;margin-top:18px}
   .shop{background:var(--night-2);border-top:1px solid var(--hair);padding:20px 0 64px}
-  .goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:22px}
-  .goods .im{height:330px;display:flex;align-items:center;justify-content:center;margin-bottom:14px} .goods img{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .deck{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:44px;align-items:center;margin:48px 0 56px}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px} .pair img{display:block;width:100%;height:auto;border-radius:4.5%/2.6%;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .deck h3{margin:0 0 6px;font-size:26px} .deck p{margin:0 0 6px}
+  .goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;margin-top:22px}
+  .goods .im{height:330px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:14px} .goods img{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
   .goods h3{margin:0 0 2px} .goods p{font-size:17px;line-height:1.5;margin:0}
   .list{margin:18px 0 0;padding:0;list-style:none} .list li{margin:0;border-bottom:1px solid var(--hair)}
   .list a{display:flex;justify-content:space-between;gap:20px;padding:15px 0;text-decoration:none;font-size:20px;color:var(--ink)} .list a:hover{color:var(--link)} .list span{font:15px/1.9 var(--sans);color:var(--body);white-space:nowrap}
+  .goods .im a{display:block;height:100%} .goods .price{font:15px/1.5 var(--sans);color:var(--body)}
   .soon{font:15px/1.5 var(--sans);color:var(--cyan)}
-  @media(max-width:820px){.hero-grid,.sit,.pieces,.run,.goods{grid-template-columns:minmax(0,1fr)} .pieces .pic{height:200px} .goods .im{height:260px;justify-content:flex-start}}
+  @media(max-width:820px){.hero-grid,.sit,.pieces,.run,.goods{grid-template-columns:minmax(0,1fr)} .pieces .pic{height:200px} .goods .im{height:260px} .deck{grid-template-columns:minmax(0,1fr);gap:22px} .pair{gap:12px}}
 </style>
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="../icon-192.png" sizes="192x192">
@@ -145,10 +149,13 @@
   <li><a href="https://www.etsy.com/listing/4331079911">The Ten Commandments, 16×20 poster<span>$20 on Etsy</span></a></li>
   <li><a href="https://www.etsy.com/listing/1543463433">Mystic Definition tee<span>$33 on Etsy</span></a></li>
 </ul>
-<div class="goods" style="margin-top:44px">
+<div class="deck">
+  <div class="pair"><img src="laozi-card-front.jpg" alt="Front of the Laozi card: Laozi riding an ox, from a Ming dynasty painting" width="880" height="1520"><img src="laozi-card-back.jpg" alt="Back of the Laozi card, with his story, two quotes from the Tao Te Ching and his lineage" width="880" height="1520"></div>
+  <div><h3>Mystics of History cards</h3><p>Forty-eight mystics to pass around the circle. Each card has a picture on the front and a short life on the back, with words to read out loud.</p><p class="soon">Card deck, coming soon</p></div>
+</div>
+<div class="goods">
   <div><div class="im"><img src="../covers/the-daily-mystic.jpg" alt="Cover of The Daily Mystic"></div><h3><a href="../daily-mystic/">The Daily Mystic</a></h3><p>A 100-day journal, one mystic a day.</p><p class="soon">Paperback, coming soon</p></div>
-  <div><div class="im"><img src="cards.jpg" alt="Laozi flashcard"></div><h3>Mystics of History cards</h3><p>Forty-eight mystics to pass around the circle.</p><p class="soon">Card deck, coming soon</p></div>
-  <div><div class="im"><img src="print.jpg" alt="Altar print of Kabir"></div><h3>Altar prints</h3><p>Kabir, Laozi, Mary Magdalene and more, from museum paintings.</p><p class="soon">Prints and printables, coming soon</p></div>
+  <div><div class="im"><a href="https://www.etsy.com/listing/4651318431"><img src="print.jpg" alt="Altar print of Kabir and two followers"></a></div><h3>Altar prints</h3><p><a href="https://www.etsy.com/listing/4651318431">Kabir</a>, <a href="https://www.etsy.com/listing/4651318649">Laozi</a>, <a href="https://www.etsy.com/listing/4651318105">Clare</a>, <a href="https://www.etsy.com/listing/4651317895">Catherine</a>, <a href="https://www.etsy.com/listing/4651318929">Mary Magdalene</a> and <a href="https://www.etsy.com/listing/4651319209">Milarepa</a>, from old paintings in museum collections.</p><p class="price">From $18 plus shipping, on Etsy</p></div>
 </div>
 </div></section>
 <footer><div class="wrap">
