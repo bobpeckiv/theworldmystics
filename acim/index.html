@@ -19,7 +19,8 @@
 .signup fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
 .signup legend{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 4px;padding:0}
 .signup .time{display:flex;align-items:center;gap:12px;min-height:44px;margin:0;font-size:inherit;font-weight:400;cursor:pointer}
-.signup .time input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--ink)}
+.signup .time input{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin:0;flex:none;border:2px solid #9AA3B8;border-radius:6px;background:transparent;cursor:pointer}
+.signup .time input:checked{border-color:var(--cyan);background:var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230B0E14' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E") no-repeat center/20px}
 .signup button{width:100%;font:700 16px var(--sans);background:var(--ink);color:var(--night);border:1px solid var(--ink);border-radius:999px;padding:13px 20px;min-height:50px;cursor:pointer}
 .signup button:hover{background:#fff}
 .signup button[disabled]{opacity:.6;cursor:default}
