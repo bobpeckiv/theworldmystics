@@ -1,5 +1,6 @@
 /* The map at /map/. The rest of the page uses the site's own style.css. */
 body{--panel:#121722;--pink:#E46EA0}
+#map{--ink:#EDE6D8;--panel:#121722;--cyan:#8ED0EA}  /* the map stays night inside the daylight page */
 #home [hidden],#scene[hidden],#scene [hidden]{display:none!important}
 #home button,#scene button{font:600 15px/1.2 var(--sans);color:var(--ink);cursor:pointer;min-height:44px}
 #home .hero{padding:26px 0 24px}#home .hero .lede{margin-top:10px}

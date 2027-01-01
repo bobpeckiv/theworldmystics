@@ -21,9 +21,9 @@
   .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
   .hero-grid img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--hair)}
   .acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
-  .btn.main{background:var(--ink);color:#0B0E14;border-color:var(--ink)} .btn.main:hover{background:#fff}
+  .hero .btn.main{background:var(--ink);color:#0B0E14;border-color:var(--ink)} .hero .btn.main:hover{background:#fff}
   .pieces{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-  .pieces li{margin:0;display:flex;flex-direction:column} .pieces .pic{height:220px;overflow:hidden;border-radius:6px;background:#fff;margin:0 0 16px}
+  .pieces li{margin:0;display:flex;flex-direction:column} .pieces .pic{height:220px;overflow:hidden;border-radius:6px;background:#fff;border:1px solid var(--hair);margin:0 0 16px}
   .pieces .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
   .pieces h3{margin:0 0 4px} .pieces p{font-size:17px;line-height:1.5} .pieces .go{margin:auto 0 0;font:600 15px/1.4 var(--sans)}
   .sit{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:22px}
@@ -31,10 +31,10 @@
   .run{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 40px;margin-top:18px}
   .shop{background:var(--night-2);border-top:1px solid var(--hair);padding:20px 0 64px}
   .deck{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:44px;align-items:center;margin:48px 0 56px}
-  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px} .pair img{display:block;width:100%;height:auto;border-radius:4.5%/2.6%;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px} .pair img{display:block;width:100%;height:auto;border-radius:4.5%/2.6%;box-shadow:0 10px 28px rgba(11,14,20,.22)}
   .deck h3{margin:0 0 6px;font-size:26px} .deck p{margin:0 0 6px}
   .goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;margin-top:22px}
-  .goods .im{height:330px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:14px} .goods img{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .goods .im{height:330px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:14px} .goods img{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 10px 28px rgba(11,14,20,.22)}
   .goods h3{margin:0 0 2px} .goods p{font-size:17px;line-height:1.5;margin:0}
   .list{margin:18px 0 0;padding:0;list-style:none} .list li{margin:0;border-bottom:1px solid var(--hair)}
   .list a{display:flex;justify-content:space-between;gap:20px;padding:15px 0;text-decoration:none;font-size:20px;color:var(--ink)} .list a:hover{color:var(--link)} .list span{font:15px/1.9 var(--sans);color:var(--body);white-space:nowrap}
@@ -111,7 +111,6 @@
 </head>
 <body>
 <header class="sky">
-  <div class="glow"><div class="orb" style="background:radial-gradient(circle,#FAEFC1 0%,#F18B98 30%,#AD83B5 48%,#8ED0EA 60%,transparent 72%)"></div></div>
   <div class="wrap">
     <nav class="top"><a class="brand" href="../">The World Mystics</a><div class="links"><a href="../mystics/">Mystics</a><a href="../traditions/">Traditions</a><a href="../map/">Map</a><a href="../terms/">Terms</a><a href="../books/">Books</a><a href="../teach/" aria-current="page">Teach</a><a href="../acim/">ACIM lessons</a><a href="../about/">About</a><a href="../mystics/" data-random>Random</a></div><form class="search" role="search"><input type="search" placeholder="Search" aria-label="Search the encyclopedia" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="top-hits"><ul class="hits" id="top-hits" role="listbox" hidden></ul></form></nav>
     <div class="hero" id="top"><div class="hero-grid"><div>
