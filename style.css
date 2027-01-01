@@ -297,6 +297,12 @@ main .journal-spot:first-child{margin-top:0;padding-top:0;border-top:0}
   .wide .ideas{columns:2 130px;column-gap:20px} .gather{grid-template-columns:1fr} .gather>div{padding:24px 20px 28px} .gather h2{font-size:29px} .keepers{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.rings span,.rings.go img{animation:none} .trad{transition:none} .trad:hover{transform:none}}
+/* ways into the 360° map: a card in the infobox, and four scenes on the home page */
+.stand{display:flex;gap:14px;align-items:center;padding:12px 14px;border-top:1px solid var(--hair);text-decoration:none;color:var(--body)}
+.stand img{flex:none;width:96px;height:80px;object-fit:cover;border-radius:4px} .stand b{display:block;font-weight:600;color:var(--ink);font-size:16px} .stand:hover b{text-decoration:underline;text-underline-offset:3px}
+.stands{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px} .stands li{margin:0} .stands a{display:block;text-decoration:none;color:var(--ink)}
+.stands img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:10px} .stands b{display:block;font-weight:400;font-size:20px;line-height:1.25} .stands .sub{font:14px/1.4 var(--sans)} .stands a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media (max-width:820px){.stands{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}}
 @media print{.toc,.search,.navbox,.links,.orb,.draft{display:none}body,html{background:#fff;color:#111}h1,h2,h3,.lede,strong,a,blockquote.big p,.infobox dd{color:#111}}
 
 /* signup box on The Daily Mystic's page */

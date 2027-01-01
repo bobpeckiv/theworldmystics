@@ -1,0 +1,67 @@
+/* The map at /map/. The rest of the page uses the site's own style.css. */
+body{--panel:#121722;--pink:#E46EA0}
+#home [hidden],#scene[hidden],#scene [hidden]{display:none!important}
+#home button,#scene button{font:600 15px/1.2 var(--sans);color:var(--ink);cursor:pointer;min-height:44px}
+#home .hero{padding:26px 0 24px}#home .hero .lede{margin-top:10px}
+#home main{padding-top:0}
+#map{position:relative;height:min(72vh,720px);min-height:440px;overflow:hidden;background:#0D1A2B;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.drag{cursor:grabbing}
+#land{position:absolute;inset:0;width:100%;height:100%}
+#land .l{fill:#33435A;stroke:#5B7191;stroke-width:1;vector-effect:non-scaling-stroke}
+#marks .mark{position:absolute;left:0;top:0;width:0;height:0}
+#marks .mark i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 3px rgba(228,110,160,.3)}
+#marks .mark::before{content:"";position:absolute;left:-.5px;width:1px;height:26px;background:var(--pink)}
+#marks .mark.up::before{bottom:0}#marks .mark.down::before{top:0}
+#marks .mark button{position:absolute;left:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;width:118px;text-shadow:0 1px 3px #0B0E14,0 0 8px #0B0E14}
+#marks .mark.up button{bottom:24px;flex-direction:column-reverse}#marks .mark.down button{top:24px}
+#marks .mark img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);transition:transform .2s}
+#marks .mark button:hover img{transform:scale(1.08)}
+#zoom{position:absolute;right:16px;bottom:16px;display:grid;gap:6px}
+#zoom button{width:44px;border:1px solid #5B7191;border-radius:6px;background:var(--panel);font-size:22px}
+#marks .mark.hot{z-index:3}
+#marks .mark.dot{z-index:1}#marks .mark.dot::before{display:none}
+#marks .mark.dot button{top:-14px;bottom:auto;width:28px;height:28px;min-height:0;transform:translateX(-50%)}
+#marks .mark.dot button>*{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
+#marks .mark.dot i{pointer-events:none}#marks .mark i{cursor:pointer}#marks .mark.hot i::after{content:"";position:absolute;inset:-14px}
+#marks .mark.dot i{left:-6px;top:-6px;width:12px;height:12px}
+#list{margin-top:8px}
+#list ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px}
+#list li{margin:0}
+#list a{display:block;text-decoration:none;color:var(--body);font-size:17px;line-height:1.45}
+#list img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;border-radius:6px;margin-bottom:11px}
+#list b{display:block;font-weight:400;font-size:21px;line-height:1.2;color:var(--ink)}
+#list small{display:block;font:14px/1.4 var(--sans);color:var(--muted);margin:4px 0 6px}
+#list a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+#scene{position:fixed;inset:0;background:#000;overflow:hidden;z-index:60}
+#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+#view.drag{cursor:grabbing}
+#wait{position:absolute;left:0;right:0;top:46%;margin:0;text-align:center;color:var(--ink);pointer-events:none}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#pins .pin{position:absolute;left:0;top:0;pointer-events:auto;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px 0 10px;border:0;border-radius:22px;background:rgba(11,14,20,.78);white-space:nowrap;will-change:transform}
+#pins .pin::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 3px rgba(228,110,160,.35)}
+#pins .pin.flip{flex-direction:row-reverse;padding:0 10px 0 14px}
+#pins .pin:hover,#pins .pin[aria-expanded=true]{background:#2A3140}
+#pins .pin.seen::before{background:#8ED0EA;box-shadow:0 0 0 3px rgba(142,208,234,.3)}
+#card{position:absolute;left:16px;top:16px;max-width:calc(100% - 32px);display:flex;align-items:center;gap:10px;padding:8px 18px 8px 4px;border-radius:8px;background:rgba(11,14,20,.84)}
+#card h2{font-size:22px;margin:0;padding:0;border:0;line-height:1.1}#card p{margin:3px 0 0;font:14px/1.35 var(--sans);color:var(--body)}
+#back,#shut{flex:none;width:44px;border:0;background:none;padding:10px}
+#scene svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#foot{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#foot button{border:0;border-radius:8px;background:rgba(11,14,20,.84);padding:0 16px}
+#foot button:hover{background:#2A3140}
+#panel{position:absolute;right:16px;top:16px;width:min(380px,calc(100% - 32px));max-height:calc(100% - 92px);overflow:auto;padding:18px 20px 20px;border-radius:10px;background:var(--panel);border:1px solid #3C4558}
+#shut{float:right;margin:-10px -12px 0 4px}
+#panel h3{font-weight:400;font-size:23px;line-height:1.2;color:var(--ink);margin:4px 0 8px}
+#panel p{margin:0 0 .8em;font-size:17px;line-height:1.5}
+#panel blockquote{padding:0;border:0;font-style:normal;margin:14px 0 12px;color:var(--ink);font-size:21px;line-height:1.35}
+#panel cite{display:block;font:normal 14px/1.45 var(--sans);color:var(--muted);margin-top:8px}
+#panel p:last-child{margin:0}
+@media(max-width:900px){#list ul{gap:24px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  #marks .mark img{width:54px;height:54px}#marks .mark button{width:100px;font-size:14px}
+  #zoom{right:auto;left:16px}
+  #panel{top:auto;right:8px;bottom:8px;width:calc(100% - 16px);max-height:56%}
+  #foot #prev,#foot #next{flex:1 1 40%}#foot #note{order:-1;flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){#marks .mark img{transition:none}}
